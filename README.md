@@ -20,3 +20,18 @@ You can increase the number of enemies to make it harder for yourself by compili
 # $X is what you want the number of enemies to be
 make CFLAGS=-DNUM_ENM=$X
 ```
+You can increase the number of stars by compiling like this:
+```bash
+make CFLAGS=-DNUM_STR=$X
+```
+You can change the frametime by compiling like this:
+```bash
+make CFLAGS=-DFRAMETIME=$X
+```
+You can customize the colors used by compiling with any of these macros defined as escape sequences:
+- `GAM` game over text color
+- `PLR` player color
+- `ENM` enemy color
+- `STR` star color
+- `GRD` ground color
+- `BCK` background color
