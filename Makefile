@@ -2,7 +2,7 @@ CFLAGS :=
 INSTDIR ?= /usr/local/bin
 
 build: main.c format
-	clang -o main *.c -Wextra -Wall -Werror -pedantic -O3 -march=native $(CFLAGS) -fsanitize=address
+	clang -o main *.c -Wextra -Wall -Werror -pedantic -O3 -march=native $(CFLAGS)
 	./gen_tags
 
 format:
