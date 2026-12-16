@@ -158,18 +158,6 @@ input_cleanup (void)
   printf ("\033[?25h");
 }
 
-int
-get_input (void)
-{
-  char c;
-
-  if (read (STDIN_FILENO, &c, 1) == 1)
-    {
-      return c;
-    }
-  return -1;
-}
-
 typedef struct
 {
   int row;

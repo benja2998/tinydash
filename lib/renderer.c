@@ -16,11 +16,11 @@
   along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-#include <stdio.h>
-#include <unistd.h>
-#include <string.h>
 #include "../frame.h"
 #include "../helpers.h"
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
 
 void
 map_render (struct FrameBuffer *m, int score)
@@ -80,4 +80,16 @@ map_render (struct FrameBuffer *m, int score)
           "\n" ENM " " RST " - enemy, " PLR " " RST " - player\n"
           "\n");
   printf ("score: %d\n", score);
+}
+
+int
+get_input (void)
+{
+  char c;
+
+  if (read (STDIN_FILENO, &c, 1) == 1)
+    {
+      return c;
+    }
+  return -1;
 }
