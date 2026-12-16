@@ -18,8 +18,10 @@
 
 #include "../frame.h"
 #include "../helpers.h"
+#include <fcntl.h>
 #include <stdio.h>
 #include <string.h>
+#include <termios.h>
 #include <unistd.h>
 
 void
@@ -92,4 +94,30 @@ get_input (void)
       return c;
     }
   return -1;
+}
+
+static struct termios old_termios;
+static int old_flags;
+
+void
+input_init (void)
+{
+  struct termios new_termios;
+  tcgetattr (STDIN_FILENO, &old_termios);
+  new_termios = old_termios;
+  new_termios.c_lflag &= ~(ICANON | ECHO);
+  tcsetattr (STDIN_FILENO, TCSANOW, &new_termios);
+
+  printf ("\033[?25l");
+
+  old_flags = fcntl (STDIN_FILENO, F_GETFL, 0);
+  fcntl (STDIN_FILENO, F_SETFL, old_flags | O_NONBLOCK);
+}
+
+void
+input_cleanup (void)
+{
+  tcsetattr (STDIN_FILENO, TCSANOW, &old_termios);
+  fcntl (STDIN_FILENO, F_SETFL, old_flags);
+  printf ("\033[?25h");
 }

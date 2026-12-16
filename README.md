@@ -38,7 +38,7 @@ You can customize the colors used by compiling with any of these macros defined 
 
 ## Creating custom renderers
 
-Create a directory with a C file containing 2 functions: `get_input` and `map_render`. This file should compile to `librenderer.so`
+Create a directory with a C file containing the functions `get_input`, `input_init`, `input_cleanup` and `map_render`. This file should compile to `librenderer.so`
 Once you have that, compile tinydash like this:
 ```bash
 make LIBDIR=/path/to/your/libdir

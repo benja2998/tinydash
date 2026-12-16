@@ -45,8 +45,6 @@
 
 int frametime = FRAMETIME;
 
-static struct termios old_termios;
-static int old_flags;
 int score = 0;
 
 int get_input (void);
@@ -135,28 +133,8 @@ my_exit (void)
   exit (0);
 }
 
-void
-input_init (void)
-{
-  struct termios new_termios;
-  tcgetattr (STDIN_FILENO, &old_termios);
-  new_termios = old_termios;
-  new_termios.c_lflag &= ~(ICANON | ECHO);
-  tcsetattr (STDIN_FILENO, TCSANOW, &new_termios);
-
-  printf ("\033[?25l");
-
-  old_flags = fcntl (STDIN_FILENO, F_GETFL, 0);
-  fcntl (STDIN_FILENO, F_SETFL, old_flags | O_NONBLOCK);
-}
-
-void
-input_cleanup (void)
-{
-  tcsetattr (STDIN_FILENO, TCSANOW, &old_termios);
-  fcntl (STDIN_FILENO, F_SETFL, old_flags);
-  printf ("\033[?25h");
-}
+extern void input_init (void);
+extern void input_cleanup (void);
 
 typedef struct
 {
