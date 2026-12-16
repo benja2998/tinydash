@@ -4,3 +4,4 @@ main
 tags
 TAGS
 *.o
+*.so

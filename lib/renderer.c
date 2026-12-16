@@ -16,7 +16,11 @@
   along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-#include "render.h"
+#include <stdio.h>
+#include <unistd.h>
+#include <string.h>
+#include "../frame.h"
+#include "../helpers.h"
 
 void
 map_render (struct FrameBuffer *m, int score)
