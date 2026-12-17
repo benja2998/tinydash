@@ -121,3 +121,31 @@ input_cleanup (void)
   fcntl (STDIN_FILENO, F_SETFL, old_flags);
   printf ("\033[?25h");
 }
+
+void
+render_text (int for_seconds, const char *text)
+{
+  useconds_t for_microseconds = (useconds_t)(1000 * 1000) * for_seconds;
+  printf ("%s", text);
+  usleep (for_microseconds);
+}
+
+void
+show_gameover (int score, char *c)
+{
+  char s[4096] = { 0 };
+  snprintf (s, sizeof (s),
+            GAM BCK
+            "   ____                         ___                 _  \n"
+            "  / ___| __ _ _ __ ___   ___   / _ \\__   _____ _ __| | \n"
+            " | |  _ / _` | '_ ` _ \\ / _ \\ | | | \\ \\ / / _ \\ '__| | \n"
+            " | |_| | (_| | | | | | |  __/ | |_| |\\ V /  __/ |  |_| \n"
+            "  \\____|\\__,_|_| |_| |_|\\___|  \\___/  \\_/ \\___|_|  (_) \n"
+            "                                                       \n"
+            "\033[0m"
+            "\n"
+            "Score: %d, High Score: %s\n",
+            score, c);
+
+  render_text (3, s);
+}

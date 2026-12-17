@@ -47,7 +47,9 @@ int frametime = FRAMETIME;
 
 int score = 0;
 
-int get_input (void);
+extern int get_input (void);
+extern void render_text (useconds_t for_seconds, const char *text);
+extern void show_gameover (int score, char *c);
 
 void
 my_exit (void)
@@ -108,27 +110,7 @@ my_exit (void)
   fflush (fptr);
   fclose (fptr);
 
-  printf (GAM BCK
-          "   ____                         ___                 _  \n"
-          "  / ___| __ _ _ __ ___   ___   / _ \\__   _____ _ __| | \n"
-          " | |  _ / _` | '_ ` _ \\ / _ \\ | | | \\ \\ / / _ \\ '__| | \n"
-          " | |_| | (_| | | | | | |  __/ | |_| |\\ V /  __/ |  |_| \n"
-          "  \\____|\\__,_|_| |_| |_|\\___|  \\___/  \\_/ \\___|_|  (_) \n"
-          "                                                       \n"
-          "\033[0m"
-          "\n");
-
-  printf ("Score: %d, High Score: %s\n", score, c);
-  printf ("Press enter to return to your terminal.\n");
-
-  while (1)
-    {
-      if (get_input () == '\n')
-        {
-          break;
-        }
-      usleep (FRAMETIME);
-    }
+  show_gameover (score, c);
 
   exit (0);
 }
